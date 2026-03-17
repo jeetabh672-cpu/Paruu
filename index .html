@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pari ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style></head><body><div class="container">
+    <h1 id="text">Open it only if you're alone 🥺</h1>
+    <button onclick="nextStep()">Next ❤️</button>
+</div><script>
+let step = 0;
+
+function nextStep() {
+    const text = document.getElementById("text");
+
+    step++;
+
+    if (step === 1) {
+        text.innerHTML = "Are you sure you're alone? 😳";
+    }
+    else if (step === 2) {
+        text.innerHTML = "Sach mein alone ho na...? 👀";
+    }
+    else if (step === 3) {
+        text.innerHTML = "Theek hai... I trust you ❤️";
+    }
+    else if (step === 4) {
+        text.innerHTML = "I see... tum akeli ho 🥺";
+    }
+    else if (step === 5) {
+        text.innerHTML = "Dekho... tum sahi ho 😔<br><br>Main maanta hoon meri galti thi...";
+    }
+    else if (step === 6) {
+        text.innerHTML = "Par problem ye hai...<br>mujhe tumhe manana aata hi nahi 😭";
+    }
+    else if (step === 7) {
+        text.innerHTML = "Main bas try karta hoon...<br>thoda pyaar se, thoda stupid tareeke se 🥺❤️";
+    }
+    else if (step === 8) {
+        text.innerHTML = "Pari... please gussa mat ho na 😭<br><br>Tum haste hue zyada achi lagti ho ❤️";
+    }
+    else if (step === 9) {
+        text.innerHTML = "Main perfect nahi hoon...<br>par tumhare liye better ban sakta hoon 🥺";
+    }
+    else if (step === 10) {
+        text.innerHTML = "Bas ek chance aur de do... 😭❤️<br><br>I really really miss you 🥺";
+    }
+    else if (step === 11) {
+        text.innerHTML = "Please maan jao na... ❤️😭<br><br>If you forgive me...<br>I will give you a lot of kisses 😘😘😘";
+    }
+    else if (step === 12) {
+        document.body.innerHTML = `
+            <div style="padding:50px;">
+                <h1>I love you Pari ❤️🥺</h1>
+                <p>Ab please maan jao na 😭</p>
+                <h2>😘😘😘😘😘</h2>
+            </div>
+        `;
+    }
+}
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+</script></body>
+</html>
